@@ -1,0 +1,148 @@
+<div class="auth-page">
+  <div class="auth-page__bg">
+    <img src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=1200&q=80" alt="">
+    <div class="auth-page__overlay"></div>
+  </div>
+
+  <div class="auth-box auth-box--wide">
+    <div class="auth-box__header">
+      <a routerLink="/" class="auth-logo">LUMINA<span class="dot">.</span></a>
+      <span class="text-upper text-gold">Регистрация</span>
+      <h2>Начни карьеру</h2>
+    </div>
+
+    <!-- Step indicator -->
+    @if (step() < 3) {
+      <div class="steps">
+        <div class="step" [class.active]="step() >= 1" [class.done]="step() > 1">
+          <span class="step-num">1</span><span class="step-label">Данные</span>
+        </div>
+        <div class="step-line" [class.active]="step() >= 2"></div>
+        <div class="step" [class.active]="step() >= 2" [class.done]="step() > 2">
+          <span class="step-num">2</span><span class="step-label">Параметры</span>
+        </div>
+      </div>
+    }
+
+    <!-- Step 1 -->
+    @if (step() === 1) {
+      <div class="role-select">
+        <span class="text-upper" style="color:var(--c-muted)">Я регистрируюсь как:</span>
+        <div class="role-btns">
+          <button class="role-btn" [class.active]="role === 'model'" (click)="role = 'model'">
+            <span class="role-icon">👗</span>
+            <span>Модель</span>
+          </button>
+          <button class="role-btn" [class.active]="role === 'specialist'" (click)="role = 'specialist'">
+            <span class="role-icon">📷</span>
+            <span>Специалист</span>
+          </button>
+        </div>
+      </div>
+
+      <form class="auth-form" (ngSubmit)="nextStep()">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Имя *</label>
+            <input class="form-control" type="text" placeholder="Анастасия" [(ngModel)]="name" name="name">
+          </div>
+          <div class="form-group">
+            <label>Телефон</label>
+            <input class="form-control" type="tel" placeholder="+7 (___) ___-__-__" [(ngModel)]="phone" name="phone">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>E-mail *</label>
+          <input class="form-control" type="email" placeholder="your@email.com" [(ngModel)]="email" name="email">
+        </div>
+        <div class="form-group">
+          <label>Пароль *</label>
+          <input class="form-control" type="password" placeholder="Минимум 8 символов" [(ngModel)]="password" name="password">
+        </div>
+        <div class="form-group">
+          <label>Город *</label>
+          <select class="form-control" [(ngModel)]="city" name="city">
+            <option value="">Выберите город</option>
+            @for (c of cities; track c) {
+              <option [value]="c">{{ c }}</option>
+            }
+          </select>
+        </div>
+        @if (error()) {
+          <div class="auth-error">{{ error() }}</div>
+        }
+        <button class="btn btn--gold btn--lg" type="submit" style="width:100%">
+          Продолжить →
+        </button>
+      </form>
+    }
+
+    <!-- Step 2 (Model params) -->
+    @if (step() === 2) {
+      <form class="auth-form" (ngSubmit)="submit()">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Рост (см)</label>
+            <input class="form-control" type="number" placeholder="175" [(ngModel)]="height" name="height">
+          </div>
+          <div class="form-group">
+            <label>Тип</label>
+            <select class="form-control" [(ngModel)]="type" name="type">
+              <option value="classic">Классика</option>
+              <option value="commercial">Коммерческая</option>
+              <option value="fitness">Фитнес</option>
+              <option value="plus-size">Plus-size</option>
+              <option value="petite">Petite</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Грудь</label>
+            <input class="form-control" type="number" placeholder="83" [(ngModel)]="bust" name="bust">
+          </div>
+          <div class="form-group">
+            <label>Талия</label>
+            <input class="form-control" type="number" placeholder="60" [(ngModel)]="waist" name="waist">
+          </div>
+          <div class="form-group">
+            <label>Бёдра</label>
+            <input class="form-control" type="number" placeholder="89" [(ngModel)]="hips" name="hips">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Языки (через запятую)</label>
+          <input class="form-control" type="text" placeholder="Русский, Английский" [(ngModel)]="languages" name="languages">
+        </div>
+        <div class="form-group">
+          <label>О себе</label>
+          <textarea class="form-control" rows="3" placeholder="Опыт, достижения..."
+                    [(ngModel)]="about" name="about"></textarea>
+        </div>
+        <div style="display:flex; gap:.75rem">
+          <button class="btn btn--outline" type="button" (click)="step.set(1)">← Назад</button>
+          <button class="btn btn--gold btn--lg" type="submit" [disabled]="loading()" style="flex:1">
+            @if (loading()) { Отправка... } @else { Отправить анкету }
+          </button>
+        </div>
+      </form>
+    }
+
+    <!-- Success -->
+    @if (step() === 3) {
+      <div class="success-state">
+        <div class="success-icon">✓</div>
+        <h3>Анкета отправлена!</h3>
+        <p>Мы рассмотрим вашу заявку в течение 24 часов и свяжемся по указанному e-mail.</p>
+        <a routerLink="/" class="btn btn--gold btn--lg">На главную</a>
+      </div>
+    }
+
+    @if (step() < 3) {
+      <div class="auth-footer">
+        <span>Уже есть аккаунт?</span>
+        <a routerLink="/login" class="text-gold">Войти</a>
+      </div>
+    }
+  </div>
+</div>

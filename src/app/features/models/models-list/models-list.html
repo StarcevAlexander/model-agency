@@ -1,0 +1,88 @@
+<div class="page-header">
+  <div class="container">
+    <span class="text-upper text-gold">Каталог</span>
+    <h1>Модели России</h1>
+    <p class="page-header__sub">{{ models().length }} анкет в базе</p>
+  </div>
+</div>
+
+<div class="container list-layout">
+  <!-- Sidebar filters -->
+  <aside class="filters">
+    <div class="filters__header">
+      <span class="text-upper">Фильтры</span>
+      <button class="clear-btn" (click)="clearFilters()">Сбросить</button>
+    </div>
+
+    <div class="form-group">
+      <label>Поиск</label>
+      <input class="form-control" type="text" placeholder="Имя, город..."
+             [(ngModel)]="filterSearch" (input)="applyFilters()">
+    </div>
+
+    <div class="form-group">
+      <label>Город</label>
+      <select class="form-control" [(ngModel)]="filterCity" (change)="applyFilters()">
+        <option value="">Все города</option>
+        @for (c of cities; track c) {
+          <option [value]="c">{{ c }}</option>
+        }
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>Тип внешности</label>
+      <select class="form-control" [(ngModel)]="filterType" (change)="applyFilters()">
+        <option value="">Все типы</option>
+        @for (t of ['classic','commercial','fitness','plus-size','petite']; track t) {
+          <option [value]="t">{{ typeLabels[t] }}</option>
+        }
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>Рост</label>
+      <select class="form-control" [(ngModel)]="filterHeight" (change)="applyFilters()">
+        <option value="">Любой</option>
+        <option value="165-170">165–170 см</option>
+        <option value="171-175">171–175 см</option>
+        <option value="176-180">176–180 см</option>
+        <option value="180+">180+ см</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>Сортировка</label>
+      <select class="form-control" [(ngModel)]="sortBy">
+        <option value="default">По умолчанию</option>
+        <option value="vip">VIP сначала</option>
+        <option value="height-desc">Рост: высокий</option>
+        <option value="height-asc">Рост: низкий</option>
+      </select>
+    </div>
+  </aside>
+
+  <!-- Grid -->
+  <div class="list-content">
+    <div class="list-toolbar">
+      <span class="text-muted">Найдено: <strong style="color:var(--c-white)">{{ models().length }}</strong> моделей</span>
+    </div>
+
+    @if (sortedModels.length === 0) {
+      <div class="empty-state">
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <p>По вашему запросу ничего не найдено</p>
+        <button class="btn btn--ghost btn--sm" (click)="clearFilters()">Сбросить фильтры</button>
+      </div>
+    } @else {
+      <div class="models-grid">
+        @for (model of sortedModels; track model.id) {
+          <app-model-card [model]="model"></app-model-card>
+        }
+      </div>
+    }
+  </div>
+</div>

@@ -1,0 +1,80 @@
+<header class="header" [class.header--scrolled]="scrolled()">
+  <div class="container header__inner">
+
+    <!-- Logo -->
+    <a routerLink="/" class="header__logo" (click)="closeMenu()">
+      <span class="logo-text">LUMINA</span>
+      <span class="logo-dot"></span>
+    </a>
+
+    <!-- City selector -->
+    <div class="header__city hide-mobile">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+        <circle cx="12" cy="10" r="3"></circle>
+      </svg>
+      <select class="city-select" [value]="selectedCity()" (change)="onCityChange($any($event.target).value)">
+        <option value="">Вся Россия</option>
+        @for (city of cities; track city) {
+          <option [value]="city">{{ city }}</option>
+        }
+      </select>
+    </div>
+
+    <!-- Nav (desktop) -->
+    <nav class="header__nav hide-mobile">
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}">Главная</a>
+      <a routerLink="/models" routerLinkActive="active">Модели</a>
+      <a routerLink="/specialists" routerLinkActive="active">Специалисты</a>
+    </nav>
+
+    <!-- Actions -->
+    <div class="header__actions hide-mobile">
+      <a routerLink="/join" class="btn btn--ghost btn--sm">Стать моделью</a>
+      @if (isLoggedIn()) {
+        @if (isAdmin()) {
+          <a routerLink="/admin" class="btn btn--gold btn--sm">Панель</a>
+        }
+        <button class="btn btn--outline btn--sm" (click)="logout()">Выйти</button>
+      } @else {
+        <a routerLink="/login" class="btn btn--outline btn--sm">Войти</a>
+      }
+    </div>
+
+    <!-- Burger -->
+    <button class="header__burger hide-desktop" (click)="toggleMenu()" [class.open]="menuOpen()" aria-label="Меню">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+
+  <!-- Mobile menu -->
+  @if (menuOpen()) {
+    <div class="mobile-menu">
+      <div class="mobile-menu__city">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+        </svg>
+        <select class="city-select" [value]="selectedCity()" (change)="onCityChange($any($event.target).value)">
+          <option value="">Вся Россия</option>
+          @for (city of cities; track city) {
+            <option [value]="city">{{ city }}</option>
+          }
+        </select>
+      </div>
+      <nav class="mobile-menu__nav">
+        <a routerLink="/" (click)="closeMenu()">Главная</a>
+        <a routerLink="/models" (click)="closeMenu()">Модели</a>
+        <a routerLink="/specialists" (click)="closeMenu()">Специалисты</a>
+        <a routerLink="/join" (click)="closeMenu()" class="highlight">Стать моделью</a>
+        @if (isLoggedIn()) {
+          @if (isAdmin()) {
+            <a routerLink="/admin" (click)="closeMenu()">Панель управления</a>
+          }
+          <button (click)="logout()">Выйти</button>
+        } @else {
+          <a routerLink="/login" (click)="closeMenu()">Войти</a>
+        }
+      </nav>
+    </div>
+  }
+</header>

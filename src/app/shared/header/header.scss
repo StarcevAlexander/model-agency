@@ -1,0 +1,183 @@
+.header {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 900;
+  padding: 1.25rem 0;
+  transition: all 0.4s ease;
+  border-bottom: 1px solid transparent;
+
+  &--scrolled {
+    background: rgba(10, 10, 10, .95);
+    backdrop-filter: blur(12px);
+    padding: .85rem 0;
+    border-bottom-color: rgba(201, 168, 76, .15);
+    box-shadow: 0 4px 30px rgba(0,0,0,.4);
+  }
+
+  &__inner {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+  }
+
+  &__logo {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+
+    .logo-text {
+      font-family: var(--font-serif);
+      font-size: 1.6rem;
+      font-weight: 300;
+      letter-spacing: .22em;
+      color: var(--c-white);
+      transition: color var(--transition);
+    }
+
+    .logo-dot {
+      width: 5px;
+      height: 5px;
+      background: var(--c-gold);
+      border-radius: 50%;
+      margin-bottom: 6px;
+    }
+
+    &:hover .logo-text { color: var(--c-gold); }
+  }
+
+  &__city {
+    display: flex;
+    align-items: center;
+    gap: .4rem;
+    color: var(--c-silver);
+
+    svg { flex-shrink: 0; }
+
+    .city-select {
+      background: none;
+      border: none;
+      color: var(--c-silver);
+      font-size: .75rem;
+      letter-spacing: .06em;
+      cursor: pointer;
+      outline: none;
+      font-family: var(--font-sans);
+      padding: .2rem .4rem;
+      transition: color var(--transition);
+
+      &:focus, &:hover { color: var(--c-gold); }
+      option { background: var(--c-charcoal); color: var(--c-white); }
+    }
+  }
+
+  &__nav {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    margin-left: auto;
+
+    a {
+      font-size: .7rem;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--c-silver);
+      transition: color var(--transition);
+      position: relative;
+
+      &::after {
+        content: '';
+        position: absolute;
+        left: 0; bottom: -3px;
+        width: 0; height: 1px;
+        background: var(--c-gold);
+        transition: width var(--transition);
+      }
+
+      &:hover, &.active {
+        color: var(--c-white);
+        &::after { width: 100%; }
+      }
+    }
+  }
+
+  &__actions {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    flex-shrink: 0;
+  }
+
+  &__burger {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: .4rem;
+    margin-left: auto;
+    cursor: pointer;
+
+    span {
+      display: block;
+      width: 22px;
+      height: 1px;
+      background: var(--c-white);
+      transition: all var(--transition);
+    }
+
+    &.open {
+      span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+      span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+      span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+    }
+  }
+}
+
+.mobile-menu {
+  background: var(--c-dark);
+  border-top: 1px solid rgba(201,168,76,.2);
+  padding: 1.5rem 0;
+  animation: fadeUp .25s ease;
+
+  &__city {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    padding: 0 clamp(1rem, 4vw, 3rem) 1rem;
+    color: var(--c-silver);
+    border-bottom: 1px solid var(--c-gray);
+
+    .city-select {
+      background: none; border: none;
+      color: var(--c-silver);
+      font-size: .8rem; cursor: pointer; outline: none;
+      font-family: var(--font-sans);
+      option { background: var(--c-charcoal); }
+    }
+  }
+
+  &__nav {
+    display: flex;
+    flex-direction: column;
+    padding: 1rem clamp(1rem, 4vw, 3rem);
+    gap: .25rem;
+
+    a, button {
+      padding: .85rem 0;
+      font-size: .8rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--c-silver);
+      transition: color var(--transition);
+      text-align: left;
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-family: var(--font-sans);
+      border-bottom: 1px solid rgba(255,255,255,.05);
+      width: 100%;
+
+      &:hover { color: var(--c-white); }
+      &.highlight { color: var(--c-gold); }
+    }
+  }
+}

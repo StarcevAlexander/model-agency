@@ -1,0 +1,44 @@
+<article class="model-card"
+         [class.model-card--vip]="model().isVip"
+         (mouseenter)="onMouseEnter()"
+         (mouseleave)="onMouseLeave()">
+
+  <a [routerLink]="['/models', model().slug]" class="model-card__link">
+    <div class="model-card__photo">
+      <img [src]="currentPhoto" [alt]="model().name" loading="lazy"
+           [class.fade-in]="photoIndex() === 1">
+
+      @if (model().isVip) {
+        <span class="badge badge--vip model-card__vip">VIP</span>
+      }
+
+      <div class="model-card__hover-info">
+        <div class="params">
+          <span>{{ model().bust }}/{{ model().waist }}/{{ model().hips }}</span>
+          <span class="sep">·</span>
+          <span>{{ model().height }} см</span>
+        </div>
+        <span class="btn btn--gold btn--sm">Профиль</span>
+      </div>
+
+      @if (model().photos.length > 1) {
+        <div class="photo-dots">
+          @for (p of model().photos.slice(0,4); track $index; let i = $index) {
+            <span class="photo-dot" [class.active]="photoIndex() === i"></span>
+          }
+        </div>
+      }
+    </div>
+
+    <div class="model-card__body">
+      <div class="model-card__top">
+        <h4 class="model-card__name">{{ model().name }}</h4>
+        <span class="model-card__city">{{ model().city }}</span>
+      </div>
+      <div class="model-card__meta">
+        <span class="badge badge--gold">{{ typeLabels[model().type] }}</span>
+        <span class="model-card__age">{{ model().age }} лет</span>
+      </div>
+    </div>
+  </a>
+</article>

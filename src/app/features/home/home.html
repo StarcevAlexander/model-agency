@@ -1,0 +1,235 @@
+<!-- ════ HERO SLIDER ════ -->
+<section class="hero" *ngIf="heroModel">
+  @for (m of vipModels(); track m.id; let i = $index) {
+    <div class="hero__slide" [class.active]="heroIndex() === i">
+      <img [src]="m.photos[0]" [alt]="m.name" loading="eager" class="hero__img">
+      <div class="hero__gradient"></div>
+    </div>
+  }
+
+  <div class="container hero__content">
+    <div class="hero__meta">
+      <span class="text-upper text-gold">Top Model</span>
+      <span class="gold-line"></span>
+    </div>
+    <h1 class="hero__name">{{ heroModel.name }}</h1>
+    <div class="hero__params">
+      <span>{{ heroModel.city }}</span>
+      <span class="sep">·</span>
+      <span>{{ heroModel.height }} см</span>
+      <span class="sep">·</span>
+      <span>{{ heroModel.bust }}/{{ heroModel.waist }}/{{ heroModel.hips }}</span>
+    </div>
+    <div class="hero__actions">
+      <a [routerLink]="['/models', heroModel.slug]" class="btn btn--gold btn--lg">Открыть анкету</a>
+      <a routerLink="/models" class="btn btn--outline btn--lg">Все модели</a>
+    </div>
+  </div>
+
+  <div class="hero__controls">
+    <button class="hero__arrow" (click)="prevHero()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <polyline points="15 18 9 12 15 6"></polyline>
+      </svg>
+    </button>
+    <div class="hero__dots">
+      @for (m of vipModels(); track m.id; let i = $index) {
+        <button class="dot" [class.active]="heroIndex() === i" (click)="setHero(i)"></button>
+      }
+    </div>
+    <button class="hero__arrow" (click)="nextHero()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <polyline points="9 18 15 12 9 6"></polyline>
+      </svg>
+    </button>
+  </div>
+
+  <div class="hero__scroll-hint">
+    <span class="text-upper">Прокрутите вниз</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ════ TOP MODELS TICKER ════ -->
+<div class="top-ticker">
+  <div class="container top-ticker__label">
+    <span class="badge badge--vip">VIP</span>
+    <span class="text-upper" style="color:var(--c-gold)">Top Models</span>
+  </div>
+  <div class="top-ticker__track">
+    <div class="top-ticker__inner">
+      @for (m of vipModels(); track m.id) {
+        <a [routerLink]="['/models', m.slug]" class="top-card">
+          <div class="top-card__img">
+            <img [src]="m.photos[0]" [alt]="m.name" loading="lazy">
+          </div>
+          <div class="top-card__info">
+            <span class="top-card__name">{{ m.name }}</span>
+            <span class="top-card__city">{{ m.city }}</span>
+          </div>
+        </a>
+      }
+      <!-- duplicate for infinite scroll -->
+      @for (m of vipModels(); track m.id) {
+        <a [routerLink]="['/models', m.slug]" class="top-card">
+          <div class="top-card__img">
+            <img [src]="m.photos[0]" [alt]="m.name" loading="lazy">
+          </div>
+          <div class="top-card__info">
+            <span class="top-card__name">{{ m.name }}</span>
+            <span class="top-card__city">{{ m.city }}</span>
+          </div>
+        </a>
+      }
+    </div>
+  </div>
+</div>
+
+<!-- ════ AD BANNER 1 ════ -->
+<div class="ad-banner ad-banner--cosmetics">
+  <div class="container ad-banner__inner">
+    <div class="ad-banner__text">
+      <span class="text-upper" style="color:var(--c-gold)">Партнёр</span>
+      <h3>Lumière Parfums</h3>
+      <p>Эксклюзивные ароматы для женщин, которые знают себе цену</p>
+      <a href="#" class="btn btn--gold btn--sm">Узнать больше</a>
+    </div>
+    <div class="ad-banner__visual">
+      <img src="https://images.unsplash.com/photo-1541643600914-78b084683702?w=800&q=80" alt="Parfums" loading="lazy">
+    </div>
+  </div>
+</div>
+
+<!-- ════ SEARCH + FILTERS ════ -->
+<section class="search-section section">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-title">
+        <span class="text-upper text-gold">Поиск</span>
+        <h2>Найти модель</h2>
+      </div>
+    </div>
+
+    <div class="search-bar">
+      <div class="search-bar__input">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input class="form-control" type="text" placeholder="Имя, город..."
+               [(ngModel)]="filterSearch" (keyup.enter)="applyFilters()">
+      </div>
+
+      <select class="form-control" [(ngModel)]="filterCity">
+        <option value="">Все города</option>
+        @for (c of cities; track c) {
+          <option [value]="c">{{ c }}</option>
+        }
+      </select>
+
+      <select class="form-control" [(ngModel)]="filterType">
+        <option value="">Тип внешности</option>
+        @for (t of ['classic','commercial','fitness','plus-size','petite']; track t) {
+          <option [value]="t">{{ typeLabels[t] }}</option>
+        }
+      </select>
+
+      <select class="form-control" [(ngModel)]="filterHeight">
+        <option value="">Рост</option>
+        <option value="165-170">165–170 см</option>
+        <option value="171-175">171–175 см</option>
+        <option value="176-180">176–180 см</option>
+        <option value="180+">180+ см</option>
+      </select>
+
+      <button class="btn btn--gold" (click)="applyFilters()">Найти</button>
+      <button class="btn btn--dark" (click)="clearFilters()">Сбросить</button>
+    </div>
+  </div>
+</section>
+
+<!-- ════ MODEL GRID ════ -->
+<section class="models-section section" style="padding-top:0">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-title">
+        <span class="text-upper text-gold">Анкеты</span>
+        <h2>Модели России</h2>
+      </div>
+      <a routerLink="/models" class="see-all">Смотреть все →</a>
+    </div>
+
+    @if (models().length === 0) {
+      <div class="empty-state">
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <p>По вашему запросу ничего не найдено</p>
+        <button class="btn btn--ghost btn--sm" (click)="clearFilters()">Сбросить фильтры</button>
+      </div>
+    } @else {
+      <div class="models-grid">
+        @for (model of models().slice(0, 8); track model.id) {
+          <app-model-card [model]="model"></app-model-card>
+        }
+      </div>
+    }
+
+    @if (models().length > 8) {
+      <div class="load-more">
+        <a routerLink="/models" class="btn btn--outline btn--lg">Загрузить больше</a>
+      </div>
+    }
+  </div>
+</section>
+
+<!-- ════ AD BANNER 2 ════ -->
+<div class="ad-banner ad-banner--fashion">
+  <div class="container ad-banner__inner ad-banner__inner--reverse">
+    <div class="ad-banner__text">
+      <span class="text-upper" style="color:var(--c-gold)">Партнёр</span>
+      <h3>MAISON DE MODE</h3>
+      <p>Nouvelle collection Automne–Hiver 2026. Элегантность без компромиссов.</p>
+      <a href="#" class="btn btn--ghost btn--sm">Коллекция</a>
+    </div>
+    <div class="ad-banner__visual">
+      <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=800&q=80" alt="Fashion" loading="lazy">
+    </div>
+  </div>
+</div>
+
+<!-- ════ WHY LUMINA ════ -->
+<section class="why section">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-title">
+        <span class="text-upper text-gold">Преимущества</span>
+        <h2>Почему LUMINA?</h2>
+      </div>
+    </div>
+    <div class="why-grid">
+      @for (f of features; track f.title) {
+        <div class="why-card">
+          <div class="why-card__icon">{{ f.icon }}</div>
+          <h4>{{ f.title }}</h4>
+          <p>{{ f.desc }}</p>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- ════ CTA ════ -->
+<section class="cta">
+  <div class="cta__bg">
+    <img src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=1400&q=80" alt="Join us" loading="lazy">
+    <div class="cta__overlay"></div>
+  </div>
+  <div class="container cta__content">
+    <span class="text-upper text-gold">Начните карьеру</span>
+    <h2>Ты — следующая звезда LUMINA</h2>
+    <p>Мы продвигаем модели на рынки Москвы, Санкт-Петербурга и Пекина. Заполни анкету — мы свяжемся в течение 24 часов.</p>
+    <a routerLink="/join" class="btn btn--gold btn--lg">Подать заявку</a>
+  </div>
+</section>

@@ -1,0 +1,266 @@
+// ========================================
+// LUMINA MODEL AGENCY — Global Styles
+// High Fashion: Black · White · Gold
+// ========================================
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap');
+
+// ── Tokens ──────────────────────────────
+:root {
+  --c-black:   #0A0A0A;
+  --c-dark:    #111111;
+  --c-charcoal:#1C1C1C;
+  --c-gray:    #2A2A2A;
+  --c-muted:   #6B6B6B;
+  --c-silver:  #B0B0B0;
+  --c-white:   #FAFAFA;
+  --c-gold:    #C9A84C;
+  --c-gold-lt: #E4C97E;
+  --c-gold-dk: #9A7830;
+  --c-navy:    #0D1B2A;
+  --c-navy-lt: #162840;
+
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-sans:  'Montserrat', sans-serif;
+
+  --radius-sm: 2px;
+  --radius-md: 6px;
+  --radius-lg: 12px;
+
+  --shadow-gold: 0 0 30px rgba(201,168,76,.18);
+  --shadow-card: 0 8px 40px rgba(0,0,0,.55);
+
+  --transition: 0.35s cubic-bezier(.4,0,.2,1);
+}
+
+// ── Reset ────────────────────────────────
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  background: var(--c-black);
+  color: var(--c-white);
+  font-family: var(--font-sans);
+  font-weight: 300;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button { cursor: pointer; border: none; background: none; font-family: inherit; }
+ul, ol { list-style: none; }
+input, select, textarea { font-family: inherit; }
+
+// ── Typography ───────────────────────────
+h1, h2, h3, h4 {
+  font-family: var(--font-serif);
+  font-weight: 300;
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+}
+
+h1 { font-size: clamp(2.5rem, 6vw, 5rem); }
+h2 { font-size: clamp(1.8rem, 4vw, 3rem); }
+h3 { font-size: clamp(1.3rem, 2.5vw, 1.8rem); }
+h4 { font-size: clamp(1rem, 2vw, 1.3rem); }
+
+.text-gold    { color: var(--c-gold); }
+.text-muted   { color: var(--c-silver); }
+.text-upper   { text-transform: uppercase; letter-spacing: .18em; font-size: .7rem; font-weight: 500; }
+.text-serif   { font-family: var(--font-serif); }
+
+// ── Buttons ──────────────────────────────
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  padding: .75rem 2rem;
+  font-family: var(--font-sans);
+  font-size: .75rem;
+  font-weight: 500;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  border: 1px solid transparent;
+  transition: var(--transition);
+  cursor: pointer;
+  white-space: nowrap;
+
+  &--gold {
+    background: var(--c-gold);
+    color: var(--c-black);
+    border-color: var(--c-gold);
+    &:hover { background: var(--c-gold-lt); border-color: var(--c-gold-lt); box-shadow: var(--shadow-gold); }
+  }
+
+  &--outline {
+    background: transparent;
+    color: var(--c-white);
+    border-color: rgba(255,255,255,.35);
+    &:hover { border-color: var(--c-gold); color: var(--c-gold); }
+  }
+
+  &--ghost {
+    background: transparent;
+    color: var(--c-gold);
+    border-color: var(--c-gold);
+    &:hover { background: var(--c-gold); color: var(--c-black); }
+  }
+
+  &--dark {
+    background: var(--c-charcoal);
+    color: var(--c-white);
+    border-color: var(--c-gray);
+    &:hover { border-color: var(--c-gold); color: var(--c-gold); }
+  }
+
+  &--sm { padding: .5rem 1.25rem; font-size: .7rem; }
+  &--lg { padding: 1rem 2.5rem; font-size: .8rem; }
+}
+
+// ── Form controls ────────────────────────
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: .4rem;
+  label {
+    font-size: .7rem;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--c-silver);
+  }
+}
+
+.form-control {
+  width: 100%;
+  padding: .75rem 1rem;
+  background: var(--c-charcoal);
+  border: 1px solid var(--c-gray);
+  color: var(--c-white);
+  font-size: .875rem;
+  outline: none;
+  transition: border-color var(--transition);
+  border-radius: var(--radius-sm);
+
+  &::placeholder { color: var(--c-muted); }
+  &:focus { border-color: var(--c-gold); }
+
+  option { background: var(--c-charcoal); }
+}
+
+// ── Layout ───────────────────────────────
+.container {
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 clamp(1rem, 4vw, 3rem);
+}
+
+.section {
+  padding: clamp(3rem, 8vw, 7rem) 0;
+}
+
+.section-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 3rem;
+
+  .section-title {
+    display: flex;
+    flex-direction: column;
+    gap: .4rem;
+  }
+
+  .see-all {
+    font-size: .7rem;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--c-gold);
+    white-space: nowrap;
+    padding-bottom: .2rem;
+    border-bottom: 1px solid var(--c-gold);
+    transition: opacity var(--transition);
+    &:hover { opacity: .7; }
+  }
+}
+
+// ── Gold divider ─────────────────────────
+.gold-line {
+  display: block;
+  width: 50px;
+  height: 1px;
+  background: var(--c-gold);
+  margin: 1rem 0;
+}
+
+// ── Tag / Badge ──────────────────────────
+.badge {
+  display: inline-block;
+  padding: .2rem .6rem;
+  font-size: .6rem;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  border: 1px solid;
+  border-radius: var(--radius-sm);
+
+  &--gold { border-color: var(--c-gold); color: var(--c-gold); background: rgba(201,168,76,.08); }
+  &--white { border-color: rgba(255,255,255,.3); color: var(--c-white); }
+  &--vip { border-color: var(--c-gold); color: var(--c-black); background: var(--c-gold); font-weight: 600; }
+}
+
+// ── Scrollbar ────────────────────────────
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: var(--c-dark); }
+::-webkit-scrollbar-thumb { background: var(--c-gold-dk); border-radius: 3px; }
+
+// ── Overlay ──────────────────────────────
+.overlay {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,.75);
+  backdrop-filter: blur(4px);
+  z-index: 800;
+}
+
+// ── Animations ───────────────────────────
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes shimmer {
+  0%   { background-position: -400px 0; }
+  100% { background-position: 400px 0; }
+}
+@keyframes goldPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(201,168,76,.4); }
+  50%       { box-shadow: 0 0 0 8px rgba(201,168,76,0); }
+}
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+.animate-fade-up {
+  animation: fadeUp .6s ease forwards;
+}
+
+// ── Skeleton loader ───────────────────────
+.skeleton {
+  background: linear-gradient(90deg, var(--c-charcoal) 25%, var(--c-gray) 50%, var(--c-charcoal) 75%);
+  background-size: 400px 100%;
+  animation: shimmer 1.4s infinite;
+}
+
+// ── Responsive helpers ───────────────────
+@media (max-width: 768px) {
+  .hide-mobile { display: none !important; }
+}
+@media (min-width: 769px) {
+  .hide-desktop { display: none !important; }
+}

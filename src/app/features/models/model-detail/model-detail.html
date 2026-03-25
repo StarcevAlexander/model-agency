@@ -1,0 +1,153 @@
+@if (model(); as m) {
+  <div class="detail">
+    <div class="container">
+      <div class="breadcrumb">
+        <a routerLink="/">Главная</a>
+        <span>/</span>
+        <a routerLink="/models">Модели</a>
+        <span>/</span>
+        <span>{{ m.name }}</span>
+      </div>
+
+      <div class="detail__layout">
+        <!-- Gallery -->
+        <div class="gallery">
+          <div class="gallery__main">
+            <img [src]="m.photos[activePhoto()]" [alt]="m.name" loading="eager">
+            @if (m.isVip) {
+              <span class="badge badge--vip gallery__vip">VIP</span>
+            }
+          </div>
+          @if (m.photos.length > 1) {
+            <div class="gallery__thumbs">
+              @for (photo of m.photos; track $index; let i = $index) {
+                <button class="thumb" [class.active]="activePhoto() === i" (click)="setPhoto(i)">
+                  <img [src]="photo" [alt]="m.name + ' ' + (i+1)" loading="lazy">
+                </button>
+              }
+            </div>
+          }
+        </div>
+
+        <!-- Info -->
+        <div class="detail__info">
+          <div class="detail__header">
+            <span class="text-upper text-gold">{{ m.city }}</span>
+            <h1>{{ m.name }}</h1>
+            <div class="detail__badges">
+              <span class="badge badge--gold">{{ typeLabels[m.type] }}</span>
+              <span class="badge badge--white">{{ m.age }} лет</span>
+              <span class="badge badge--white">Опыт: {{ m.experience }}</span>
+            </div>
+          </div>
+
+          <div class="params-grid">
+            <div class="param">
+              <span class="param__label">Рост</span>
+              <span class="param__val">{{ m.height }} см</span>
+            </div>
+            <div class="param">
+              <span class="param__label">Грудь</span>
+              <span class="param__val">{{ m.bust }} см</span>
+            </div>
+            <div class="param">
+              <span class="param__label">Талия</span>
+              <span class="param__val">{{ m.waist }} см</span>
+            </div>
+            <div class="param">
+              <span class="param__label">Бёдра</span>
+              <span class="param__val">{{ m.hips }} см</span>
+            </div>
+            @if (m.shoe) {
+              <div class="param">
+                <span class="param__label">Обувь</span>
+                <span class="param__val">{{ m.shoe }}</span>
+              </div>
+            }
+            <div class="param">
+              <span class="param__label">Глаза</span>
+              <span class="param__val">{{ m.eyeColor }}</span>
+            </div>
+            <div class="param">
+              <span class="param__label">Волосы</span>
+              <span class="param__val">{{ m.hairColor }}</span>
+            </div>
+          </div>
+
+          <div class="detail__langs">
+            <span class="text-upper" style="color:var(--c-muted)">Языки:</span>
+            <div class="langs-list">
+              @for (lang of m.languages; track lang) {
+                <span class="badge badge--white">{{ lang }}</span>
+              }
+            </div>
+          </div>
+
+          @if (m.about) {
+            <div class="detail__about">
+              <span class="gold-line"></span>
+              <p>{{ m.about }}</p>
+            </div>
+          }
+
+          <div class="detail__contact-zone">
+            <p class="contact-note">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+              </svg>
+              Контактные данные модели скрыты. Запрос передаётся агенту.
+            </p>
+
+            @if (!contactSent()) {
+              <button class="btn btn--gold btn--lg" (click)="showContact.set(true)">
+                Запросить контакты
+              </button>
+            } @else {
+              <div class="contact-success">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+                Ваш запрос отправлен! Агент свяжется с вами в течение часа.
+              </div>
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+} @else {
+  <div class="not-found container">
+    <h2>Модель не найдена</h2>
+    <a routerLink="/models" class="btn btn--gold">Вернуться к каталогу</a>
+  </div>
+}
+
+<!-- Contact modal -->
+@if (showContact()) {
+  <div class="overlay" (click)="showContact.set(false)"></div>
+  <div class="contact-modal">
+    <button class="modal-close" (click)="showContact.set(false)">✕</button>
+    <span class="text-upper text-gold">Запрос контакта</span>
+    <h3>{{ model()?.name }}</h3>
+    <span class="gold-line"></span>
+    <div class="form-group">
+      <label>Ваше имя</label>
+      <input class="form-control" type="text" placeholder="Имя компании или ваше имя"
+             [(ngModel)]="contactForm.name">
+    </div>
+    <div class="form-group">
+      <label>Телефон / e-mail</label>
+      <input class="form-control" type="text" placeholder="+7 (___) ___-__-__"
+             [(ngModel)]="contactForm.phone">
+    </div>
+    <div class="form-group">
+      <label>Сообщение (необязательно)</label>
+      <textarea class="form-control" rows="3" placeholder="Опишите проект..."
+                [(ngModel)]="contactForm.message"></textarea>
+    </div>
+    <button class="btn btn--gold btn--lg" style="width:100%" (click)="sendContactRequest()">
+      Отправить запрос
+    </button>
+  </div>
+}

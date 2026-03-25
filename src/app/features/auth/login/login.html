@@ -1,0 +1,47 @@
+<div class="auth-page">
+  <div class="auth-page__bg">
+    <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=1200&q=80" alt="">
+    <div class="auth-page__overlay"></div>
+  </div>
+
+  <div class="auth-box">
+    <div class="auth-box__header">
+      <a routerLink="/" class="auth-logo">LUMINA<span class="dot">.</span></a>
+      <span class="text-upper text-gold">Личный кабинет</span>
+      <h2>Добро пожаловать</h2>
+    </div>
+
+    <form class="auth-form" (ngSubmit)="submit()">
+      <div class="form-group">
+        <label>E-mail</label>
+        <input class="form-control" type="email" placeholder="your@email.com"
+               [(ngModel)]="email" name="email" required>
+      </div>
+      <div class="form-group">
+        <label>Пароль</label>
+        <input class="form-control" type="password" placeholder="••••••••"
+               [(ngModel)]="password" name="password" required>
+      </div>
+
+      @if (error()) {
+        <div class="auth-error">{{ error() }}</div>
+      }
+
+      <button class="btn btn--gold btn--lg" type="submit" [disabled]="loading()" style="width:100%">
+        @if (loading()) { Вход... } @else { Войти }
+      </button>
+    </form>
+
+    <div class="auth-hint">
+      <p>Демо-доступ:<br>
+        Admin: <code>admin@lumina.ru / admin</code><br>
+        Модель: <code>model@lumina.ru / model</code>
+      </p>
+    </div>
+
+    <div class="auth-footer">
+      <span>Нет аккаунта?</span>
+      <a routerLink="/join" class="text-gold">Зарегистрироваться</a>
+    </div>
+  </div>
+</div>
