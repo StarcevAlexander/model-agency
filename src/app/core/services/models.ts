@@ -12,7 +12,7 @@ const MOCK_MODELS: Model[] = [
   {
     id: 1, slug: 'anastasia-volkova',
     name: 'Анастасия Волкова', city: 'Москва', age: 22,
-    height: 177, bust: 83, waist: 60, hips: 89, shoe: 37,
+    height: 178, bust: 83, waist: 60, hips: 89, shoe: 37,
     eyeColor: 'серо-зелёные', hairColor: 'тёмно-русый',
     languages: ['Русский','Английский'],
     photos: [
